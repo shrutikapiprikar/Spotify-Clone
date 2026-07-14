@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify - Your favourite music is here</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="main-body">
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+            <div class="brand">
+                <img src="logo.png" alt="Spotify">
+                <span>Spotify</span>
+            </div>
+        
+            <div class="nav-icons">
+                <i class="fa-solid fa-house active" title="Home"></i>
+                <i class="fa-solid fa-magnifying-glass" title="Search"></i>
+                <i class="fa-solid fa-lines-leaning" id="libraryBtn" title="Your Library"></i>
+            </div>
+        
+            <!-- ✅ ADD THIS BELOW ICONS -->
+            <div class="library">
+                <h4>Your Library</h4>
+                <div id="libraryList"></div>
+            </div>
+        
+            <div class="library-icons">
+                <i class="fa-solid fa-plus"></i>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="content">
+            <header class="top-nav">
+                <!-- 1. FILTER PILLS -->
+                <div class="filter-pills">
+                    <button class="pill active" onclick="filterContent('all')">All</button>
+                    <button class="pill" onclick="filterContent('music')">Music</button>
+                </div>
+                
+                <!-- 2. SEARCH BOX -->
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="songSearch" onkeyup="searchSongs()" placeholder="Search Artists or Songs">
+                </div>
+            </header>
+
+            <!-- SECTION A: GREETINGS (Mixes) -->
+            <section id="greet-section" class="filter-target">
+                <h1 id="greeting"></h1>
+                <div class="mix-grid">
+                    <div class="mix-card">
+                        <img src="cover1.jpg"> <span>Chill Mix</span>
+                        <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <div class="mix-card">
+                        <img src="cover2.jpg"> <span>Pop Mix</span>
+                        <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <div class="mix-card">
+                        <img src="cover3.jpg"> <span>Focus Mix</span>
+                        <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <div class="mix-card">
+                        <img src="cover4.jpg"> <span>Daily Mix 1</span>
+                        <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION B: MUSIC SECTION (Songs) -->
+            <section id="music-section" class="filter-target">
+                <h2 id="section-title">Best Of NCS</h2>
+                <div class="songItemContainer">
+                    <!-- SONG 0 -->
+                    <div class="songItem">
+                        <img src="cover1.jpg" alt="1">
+                        <span class="songName">Let Me Love You</span>
+                        <span class="songlistplay">
+                            <span class="timestamp">
+                                <i class="fa-regular fa-heart likeIcon" id="like-0"></i>
+                                <span id="dur-0">--:--</span> 
+                                <i id="0" class="fa-solid songItemPlay fa-circle-play"></i>
+                            </span>
+                        </span>
+                    </div>
+                    <!-- SONG 1 -->
+                    <div class="songItem">
+                        <img src="cover2.jpg" alt="2">
+                        <span class="songName">Chahun Main Ya Naa</span>
+                        <span class="songlistplay">
+                            <span class="timestamp">
+                                <i class="fa-regular fa-heart likeIcon" id="like-1"></i>
+                                <span id="dur-1">--:--</span> 
+                                <i id="1" class="fa-solid songItemPlay fa-circle-play"></i>
+                            </span>
+                        </span>
+                    </div>
+                    <!-- SONG 2 -->
+                    <div class="songItem">
+                        <img src="cover3.jpg" alt="3">
+                        <span class="songName">Saiyaara</span>
+                        <span class="songlistplay">
+                            <span class="timestamp">
+                                <i class="fa-regular fa-heart likeIcon" id="like-2"></i>
+                                <span id="dur-2">--:--</span> 
+                                <i id="2" class="fa-solid songItemPlay fa-circle-play"></i>
+                            </span>
+                        </span>
+                    </div>
+                    <!-- SONG 3 -->
+                    <div class="songItem">
+                        <img src="cover4.jpg" alt="4">
+                        <span class="songName">Tum Ho Toh</span>
+                        <span class="songlistplay">
+                            <span class="timestamp">
+                                <i class="fa-regular fa-heart likeIcon" id="like-3"></i>
+                                <span id="dur-3">--:--</span> 
+                                <i id="3" class="fa-solid songItemPlay fa-circle-play"></i>
+                            </span>
+                        </span>
+                    </div>
+                    <!-- SONG 4 -->
+                    <div class="songItem">
+                        <img src="cover5.jpg" alt="5">
+                        <span class="songName">Malang Sajna</span>
+                        <span class="songlistplay">
+                            <span class="timestamp">
+                                <i class="fa-regular fa-heart likeIcon" id="like-4"></i>
+                                <span id="dur-4">--:--</span> 
+                                <i id="4" class="fa-solid songItemPlay fa-circle-play"></i>
+                            </span>
+                        </span>
+                    </div>
+                    <!-- SONG 5 -->
+                    <div class="songItem">
+                        <img src="cover6.jpg" alt="6">
+                        <span class="songName">Gehra Hua</span>
+                        <span class="songlistplay">
+                            <span class="timestamp">
+                                <i class="fa-regular fa-heart likeIcon" id="like-5"></i>
+                                <span id="dur-5">--:--</span> 
+                                <i id="5" class="fa-solid songItemPlay fa-circle-play"></i>
+                            </span>
+                        </span>
+                    </div>
+                    <!-- SONG 6 -->
+                    <div class="songItem">
+                        <img src="cover7.jpg" alt="7">
+                        <span class="songName">Heeriye</span>
+                        <span class="songlistplay">
+                            <span class="timestamp">
+                                <i class="fa-regular fa-heart likeIcon" id="like-6"></i>
+                                <span id="dur-6">--:--</span> 
+                                <i id="6" class="fa-solid songItemPlay fa-circle-play"></i>
+                            </span>
+                        </span>
+                    </div>
+                    <!-- SONG 7 -->
+                    <div class="songItem">
+                        <img src="cover8.jpg" alt="8">
+                        <span class="songName">O Maahi</span>
+                        <span class="songlistplay">
+                            <span class="timestamp">
+                                <i class="fa-regular fa-heart likeIcon" id="like-7"></i>
+                                <span id="dur-7">--:--</span> 
+                                <i id="7" class="fa-solid songItemPlay fa-circle-play"></i>
+                            </span>
+                        </span>
+                    </div>
+                    <!-- SONG 8 -->
+                    <div class="songItem">
+                        <img src="cover9.jpg" alt="9">
+                        <span class="songName">Pehle Bhi Main</span>
+                        <span class="songlistplay">
+                            <span class="timestamp">
+                                <i class="fa-regular fa-heart likeIcon" id="like-8"></i>
+                                <span id="dur-8">--:--</span> 
+                                <i id="8" class="fa-solid songItemPlay fa-circle-play"></i>
+                            </span>
+                        </span>
+                    </div>
+                    <!-- SONG 9 -->
+                    <div class="songItem">
+                        <img src="cover10.jpg" alt="10">
+                        <span class="songName">Satranga</span>
+                        <span class="songlistplay">
+                            <span class="timestamp">
+                                <i class="fa-regular fa-heart likeIcon" id="like-9"></i>
+                                <span id="dur-9">--:--</span> 
+                                <i id="9" class="fa-solid songItemPlay fa-circle-play"></i>
+                            </span>
+                        </span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- RIGHT SIDE: Rotating Big Cover -->
+        <div class="songBanner">
+            <img src="cover1.jpg" alt="Now Playing" id="bigCover">
+        </div>
+    </div>
+
+    <!-- BOTTOM PLAYER -->
+    <div class="bottom">
+        <input type="range" name="range" id="myProgressBar" min="0" value="0" max="100">
+    
+        <!-- NEW WRAPPER -->
+        <div class="bottom-row">
+    
+            <!-- LEFT: Song Info -->
+            <div class="songInfo">
+                <img src="playing1.gif" width="35px" id="gif" style="opacity: 0; transition: 0.3s;">
+                <span id="masterSongName">Let Me Love You</span>
+            </div>
+    
+            <!-- CENTER: Controls -->
+            <div class="controls-container">
+                <div class="time-display">
+                    <span id="currentTime">00:00</span> / <span id="duration">00:00</span>
+                </div>
+    
+                <div class="icons">
+                    <i id="previous" class="fa-solid fa-backward-step"></i>
+                    <i id="masterPlay" class="fa-solid fa-circle-play"></i>
+                    <i id="next" class="fa-solid fa-forward-step"></i>
+                </div>
+            </div>
+    
+            <!-- RIGHT: Volume -->
+            <div class="volume-control">
+                <i class="fa-solid fa-volume-high"></i>
+                <input type="range" id="volumeBar" min="0" max="100" value="50">
+            </div>
+    
+        </div>
+    </div>
+   
+    <script src="script.js"></script>
+</body>
+</html>

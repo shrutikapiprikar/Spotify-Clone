@@ -1,0 +1,406 @@
+/* --- FONTS & BASICS --- */
+@import url('https://googleapis.com');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    color: white;
+    font-family: "Varela Round", sans-serif;
+    overflow-x: hidden; /* Prevent body scroll */
+}
+
+/* --- MAIN DASHBOARD LAYOUT --- */
+.main-body {
+    display: flex;
+    height: calc(100vh - 130px); /* Height minus the player bar */
+    padding: 10px;
+    gap: 10px;
+}
+
+/* --- 1. SIDEBAR (Left) --- */
+.sidebar {
+    width: 80px;
+    background-color: #121212;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+}
+
+.brand img {
+    width: 40px;
+    margin-bottom: 30px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+}
+
+.brand span {
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    position: relative;
+    top: -13px;
+}
+.nav-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.nav-icons i {
+    font-size: 1.5rem;
+    color: #b3b3b3;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-icons i:hover, .nav-icons i.active {
+    color: white;
+}
+
+/* --- 2. MAIN CONTENT (Center) --- */
+.content {
+    flex: 1;
+    background: linear-gradient(to bottom, #1e1e1e, #121212);
+    border-radius: 10px;
+    overflow-y: auto;
+    padding: 25px;
+}
+
+/* Header & Search */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.filter-pills {
+    display: flex;
+    gap: 10px;
+}
+
+.pill {
+    background-color: #2a2a2a;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.pill.active {
+    background-color: white;
+    color: black;
+}
+
+.search-box {
+    background: #242424;
+    padding: 10px 20px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    color: white;
+    margin-left: 10px;
+    outline: none;
+}
+
+/* Greet & Mix Grid */
+.mix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+.mix-card {
+    background: rgba(255,255,255,0.07);
+    display: flex;
+    align-items: center;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background 0.3s;
+    position: relative;
+}
+
+.mix-card:hover { background: rgba(255,255,255,0.15); }
+
+.mix-card img { width: 80px; height: 80px; }
+
+.mix-card span { font-weight: bold; padding-left: 15px; }
+
+.play-btn {
+    position: absolute;
+    right: 15px;
+    background: #1DB954;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: 0.3s;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+}
+
+.mix-card:hover .play-btn { opacity: 1; transform: translateY(-5px); }
+
+/* --- SONG LIST ITEMS --- */
+.songItem {
+    height: 55px;
+    display: flex;
+    background-color: rgba(255,255,255,0.05);
+    color: white;
+    margin: 10px 0;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 8px;
+    padding: 0 20px;
+    transition: 0.2s;
+}
+
+.songItem:hover { background-color: rgba(255,255,255,0.1); }
+
+.songItem img { width: 40px; height: 40px; border-radius: 4px; }
+
+.songItem.active {
+    background-color: rgba(29, 185, 84, 0.2);
+    border: 1px solid #1DB954;
+}
+
+/* --- 3. BIG COVER BANNER (Right) --- */
+.songBanner {
+    width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #121212;
+    border-radius: 10px;
+}
+
+#bigCover {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 4px solid #1DB954;
+    object-fit: cover;
+    box-shadow: 0 0 30px rgba(29, 185, 84, 0.4);
+}
+
+/* SPIN ANIMATION */
+.rotating {
+    animation: rotation 10s infinite linear;
+}
+
+@keyframes rotation {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(359deg); }
+}
+
+/* --- 4. PLAYER (Bottom) --- */
+.bottom {
+    position: fixed;
+    height: 130px;
+    background-color: #000;
+    color: white;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    z-index: 100;
+}
+
+#myProgressBar {
+    width: 85%;
+    accent-color: #1DB954;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.icons i {
+    font-size: 1.7rem;
+    margin: 0 12px;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+.icons i:hover { color: #1DB954; }
+
+#masterPlay { font-size: 3.5rem; }
+
+.songInfo {
+    position: absolute;
+    left: 120px;
+    top: 36px;
+    display: flex;
+    align-items: center;
+    gap:10px;
+    cursor: pointer;
+}
+
+.songInfo span { font-size: 1.1rem; font-weight: bold; margin-left: 10px; cursor: pointer;
+ }
+
+.time-display{
+    position: absolute;
+    left:50%;
+    top:0px;
+    transform: translateX(-50%);
+    font-size:1rem;
+    display:flex;
+    gap: 5px;
+    
+}
+
+.likeIcon{
+    cursor:pointer;
+    transition: 0.3s;
+}
+
+.likeIcon.liked{
+    color: red;
+}
+
+.library {
+    margin-top: 20px;
+    width: 100%;
+    padding: 10px;
+    overflow-y: auto;
+    display:none;
+}
+
+#libraryList {
+    margin-top: 10px;
+}
+
+#libraryList p {
+    font-size: 0.8rem;
+    padding: 5px;
+    color: #b3b3b3;
+}
+
+#libraryList p:hover {
+    color: white;
+    cursor: pointer;
+}
+
+.sidebar {
+    width: 220px; /* increase this */
+    align-items: flex-start;
+    padding-left: 15px;
+}
+
+.library-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px;
+    font-size: 0.85rem;
+    color: #b3b3b3;
+}
+
+.library-item i {
+    color: red;
+}
+
+.library-item:hover {
+    color: white;
+    cursor: pointer;
+}
+
+.controls-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.volume-control {
+    position: absolute;
+    right: 10%;   /* 👉 moves to right side */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    bottom: 50%;
+}
+
+@media (max-width: 768px) {
+
+    /* Hide right banner */
+    .songBanner {
+        display: none;
+    }
+
+    /* Sidebar collapse */
+    .sidebar {
+        width: 60px;
+        padding-left: 5px;
+    }
+
+    .brand span {
+        display: none; /* hide Spotify text */
+    }
+
+    /* Content full width */
+    .content {
+        padding: 15px;
+    }
+
+    /* Mix grid smaller */
+    .mix-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Song list full width */
+    .songItem {
+        padding: 0 10px;
+        cursor: pointer;
+    }
+
+    /* Bottom player fix */
+    .songInfo {
+        position: static;
+        margin-top: 5px;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .time-display {
+        position: static;
+        transform: none;
+        margin-top: 5px;
+    }
+
+    /* Volume adjust */
+    .volume-control {
+        position: static;
+        margin-top: 10px;
+        justify-content: center;
+    }
+
+    /* Icons spacing */
+    .icons i {
+        margin-top: 10px;
+    }
+}
